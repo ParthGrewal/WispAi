@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wisp — AI Assistant</title>
+<meta name="description" content="Wisp, a fast and thoughtful AI chat assistant." />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" data-theme="light">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="brand">
+          <span class="brand-orb" aria-hidden="true"></span>
+          <span class="brand-name">Wisp</span>
+        </div>
+        <button class="icon-btn" id="closeSidebarBtn" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">
+        <span class="plus" aria-hidden="true">+</span> New chat
+      </button>
+
+      <nav class="conversation-list" id="conversationList" aria-label="Conversation history"></nav>
+
+      <div class="sidebar-foot">
+        <button class="ghost-btn" id="themeToggleBtn">
+          <span id="themeIcon">☾</span> <span id="themeLabel">Dark mode</span>
+        </button>
+        <button class="ghost-btn danger" id="clearAllBtn">Clear all chats</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="openSidebarBtn" aria-label="Open sidebar">☰</button>
+        <div class="topbar-title">
+          <span id="chatTitle">New chat</span>
+        </div>
+        <span class="model-pill" id="modelPill">Wisp</span>
+      </header>
+
+      <section class="chat-scroll" id="chatScroll">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-orb" aria-hidden="true"></div>
+          <h1>What's on your mind?</h1>
+          <p>Ask me anything — I can explain, write, debug, brainstorm, or just talk it through.</p>
+          <div class="suggestion-grid" id="suggestionGrid">
+            <button class="suggestion-card" data-prompt="Explain how async/await works in JavaScript, with a short example.">
+              <strong>Explain a concept</strong>
+              <span>How async/await works, with an example</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Write a short, warm birthday message for a close friend who loves hiking.">
+              <strong>Write something</strong>
+              <span>A birthday message for a hiking friend</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Give me 5 creative name ideas for a personal portfolio website, with a one-line reason for each.">
+              <strong>Brainstorm ideas</strong>
+              <span>Names for a portfolio website</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Review this plan and point out any risks: I'm launching a small online store in 30 days with no ad budget.">
+              <strong>Get feedback</strong>
+              <span>Sanity-check a 30-day launch plan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <form class="composer" id="composerForm">
+        <div class="composer-inner">
+          <textarea
+            id="promptInput"
+            class="composer-input"
+            placeholder="Message Wisp…"
+            rows="1"
+            aria-label="Message input"
+          ></textarea>
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 12L20 4L13 20L11 13L4 12Z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+        <p class="composer-hint">Wisp can make mistakes. Check important info.</p>
+      </form>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="app.js"></script>
+</body>
+</html>
